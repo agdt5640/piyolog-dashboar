@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0c0d10" />
+  <title>ぴよログダッシュボード</title>
+  <style>
+    /* =========================================================================
+       100% Self-Contained CSS Reset & Utility Layer (Zero External Dependencies)
+       Works offline & locally on iPhone, Android, and PC without CDN
+       ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid transparent; }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; tab-size: 4; }
+    body { margin: 0; line-height: inherit; -webkit-tap-highlight-color: transparent; }
+    h1, h2, h3, h4, p, ul, ol, li, figure { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 100%;
+      font-weight: inherit;
+      line-height: inherit;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+      background-color: transparent;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    button, [role="button"] { cursor: pointer; touch-action: manipulation; }
+    input, textarea { -webkit-user-select: text; user-select: text; }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa1ae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.5rem center;
+      padding-right: 1.75rem !important;
+    }
+    svg { display: block; vertical-align: middle; }
+    .url-masked { -webkit-text-security: disc; }
+
+    /* Display & Layout */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    /* Positioning & Z-Index */
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .right-4 { right: 1rem; }
+    .bottom-0 { bottom: 0; }
+    .bottom-4 { bottom: 1rem; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+
+    /* Sizing */
+    .w-px { width: 1px; }
+    .w-1\.5 { width: 0.375rem; }
+    .w-3 { width: 0.75rem; }
+    .w-8 { width: 2rem; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-\[1480px\] { max-width: 1480px; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-3 { height: 0.75rem; }
+    .h-4 { height: 1rem; }
+    .h-8 { height: 2rem; }
+    .h-full { height: 100%; }
+    .max-h-\[90vh\] { max-height: 90vh; }
+
+    /* Spacing */
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-2\.5 { padding-top: 0.625rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pr-0\.5 { padding-right: 0.125rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-x-1\.5 { column-gap: 0.375rem; }
+    .gap-y-1 { row-gap: 0.25rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+
+    /* Typography */
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .text-\[10px\] { font-size: 10px; line-height: 1.3; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.35; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .leading-tight { line-height: 1.25; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .text-right { text-align: right; }
+    .underline { text-decoration: underline; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Borders, Radii, Backgrounds, Overflow, Interactivity */
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .bg-black\/70 { background-color: rgba(0, 0, 0, 0.72); }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .select-none { -webkit-user-select: none; user-select: none; }
+    .pointer-events-none { pointer-events: none; }
+    .pointer-events-auto { pointer-events: auto; }
+    .cursor-pointer { cursor: pointer; }
+    .transition { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease; }
+    .transition-all { transition: all 0.2s ease; }
+    .duration-300 { transition-duration: 300ms; }
+    .hover\:opacity-80:hover { opacity: 0.8; }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:text-primary-v:hover { color: var(--text-primary); }
+    .hover\:text-alert-accent:hover { color: var(--accent-alert); }
+
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    }
+    :root {
+      /* Dark Mode (Default) — Flat Monochrome Base */
+      --bg-page: #0c0d10;
+      --bg-card: #15171c;
+      --bg-sub: #1c1f26;
+      --bg-hover: #252933;
+      --bg-track: #0c0d10;
+      --bg-night-band: #151820;
+      --bg-alert-card: #211417;
+      --bg-badge-amber: #261f17;
+      --bg-badge-blue: #162129;
+      --bg-badge-alert: #2a181c;
+      --bg-progress: #242832;
+      --border-hairline: #282c36;
+      --border-row: #222630;
+      --border-divider: #3a404d;
+      --text-primary: #f1f3f5;
+      --text-body: #d1d5db;
+      --text-secondary: #9aa1ae;
+      --text-muted: #666d7a;
+      --text-on-accent: #0c0d10;
+
+      /* Strictly 3 Accent Colors */
+      --accent-amber: #e5a158;
+      --accent-blue: #6ea8c9;
+      --accent-alert: #e05d6f;
+
+      --font-sans: "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    }
+
+    body.theme-light {
+      /* White Mode — Flat Monochrome Base */
+      --bg-page: #f3f5f8;
+      --bg-card: #ffffff;
+      --bg-sub: #f7f8fa;
+      --bg-hover: #eceff4;
+      --bg-track: #f7f8fa;
+      --bg-night-band: #ebedf2;
+      --bg-alert-card: #fdf2f4;
+      --bg-badge-amber: #fcf3e8;
+      --bg-badge-blue: #ebf4f9;
+      --bg-badge-alert: #fcecef;
+      --bg-progress: #e5e8ef;
+      --border-hairline: #dfe3eb;
+      --border-row: #ebedf2;
+      --border-divider: #cfd5e1;
+      --text-primary: #171a21;
+      --text-body: #323846;
+      --text-secondary: #5c6475;
+      --text-muted: #848d9e;
+      --text-on-accent: #ffffff;
+
+      /* Same 3 Accent Colors tuned for WCAG contrast on white */
+      --accent-amber: #c77b28;
+      --accent-blue: #367ea6;
+      --accent-alert: #cf4357;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* PC Zero-Scroll Single-Screen Cockpit Mode */
+    body.view-pc {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Safe scroll fallback on very short laptop displays (< 700px tall) */
+    @media (max-height: 700px) {
+      body.view-pc {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+    }
+    body.view-pc .dash-main {
+      flex: 1 1 0%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem 0.85rem;
+      gap: 0.7rem;
+    }
+    body.view-pc .top-row-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+      flex-shrink: 0;
+    }
+    body.view-pc .checklist-card {
+      max-height: 224px;
+      display: flex;
+      flex-direction: column;
+    }
+    body.view-pc .unified-24h-card {
+      flex: 1 1 0%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    body.view-pc .scroll-box {
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    /* Safe-area support for iPhone notch / Dynamic Island & home indicator */
+    .flat-header {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    /* Automatic Mobile Fallback on narrow viewports (works even before/without JS) */
+    @media (max-width: 899px) {
+      body:not(.force-pc) {
+        height: auto !important;
+        min-height: 100vh;
+        overflow-y: auto !important;
+        display: block !important;
+      }
+      body:not(.force-pc) .dash-main {
+        max-width: 480px !important;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0.75rem 0.75rem calc(1.5rem + env(safe-area-inset-bottom, 0px)) !important;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      body:not(.force-pc) .top-row-grid {
+        display: grid;
+        grid-template-columns: 1fr !important;
+        gap: 0.75rem;
+      }
+      body:not(.force-pc) .checklist-card {
+        max-height: none !important;
+      }
+      body:not(.force-pc) .header-inner {
+        max-width: 480px !important;
+      }
+      body:not(.force-pc) .swimlane-row {
+        grid-template-columns: 1fr !important;
+      }
+      body:not(.force-pc) .filter-kpi-card {
+        border-right: none !important;
+        border-bottom: 1px solid var(--border-row);
+        padding: 0.45rem 0.7rem;
+      }
+      body:not(.force-pc) .lane-track {
+        min-height: 30px;
+      }
+      body:not(.force-pc) .swimlane-axis-row {
+        grid-template-columns: 1fr !important;
+      }
+      body:not(.force-pc) .swimlane-axis-spacer {
+        display: none;
+      }
+      /* Prevent iOS Safari auto-zoom on form focus */
+      input[type="text"],
+      input[type="url"],
+      input[type="password"],
+      input[type="number"],
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    /* Mobile Single-Column Scrollable Mode */
+    body.view-mobile {
+      min-height: 100vh;
+      overflow-y: auto;
+    }
+    body.view-mobile .header-inner {
+      max-width: 460px;
+    }
+    body.view-mobile .dash-main {
+      max-width: 460px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0.875rem 1rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    body.view-mobile .top-row-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    body.view-mobile .scroll-box {
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .scroll-box::-webkit-scrollbar {
+      width: 5px;
+    }
+    .scroll-box::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scroll-box::-webkit-scrollbar-thumb {
+      background-color: var(--border-divider);
+      border-radius: 9999px;
+    }
+
+    .flat-header {
+      background-color: var(--bg-page);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .flat-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.75rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .flat-sub {
+      background-color: var(--bg-sub);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.5rem;
+    }
+    .flat-btn {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+    }
+    .flat-btn:hover {
+      background-color: var(--bg-hover);
+    }
+    .flat-btn-sub {
+      background-color: var(--bg-sub);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+    .flat-btn-sub:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-hover);
+    }
+    .flat-input {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+    }
+    .flat-input::placeholder {
+      color: var(--text-muted);
+    }
+    .flat-input:focus {
+      outline: none;
+      border-color: var(--accent-amber);
+    }
+    .flat-pill {
+      background-color: var(--bg-sub);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+    }
+
+    /* Seamless 5-Row Table (Zero Gaps Between Rows & Columns) */
+    .swimlane-table {
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.5rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .swimlane-row {
+      display: grid;
+      grid-template-columns: 316px minmax(0, 1fr);
+      gap: 0;
+      align-items: stretch;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .swimlane-row:last-child {
+      border-bottom: none;
+    }
+    body.view-mobile .swimlane-row {
+      grid-template-columns: 1fr;
+    }
+    .swimlane-axis-row {
+      display: grid;
+      grid-template-columns: 316px minmax(0, 1fr);
+      gap: 0;
+      align-items: center;
+    }
+    body.view-mobile .swimlane-axis-row {
+      grid-template-columns: 1fr;
+    }
+    body.view-mobile .swimlane-axis-spacer {
+      display: none;
+    }
+    .filter-kpi-card {
+      background-color: var(--bg-sub);
+      border-right: 1px solid var(--border-hairline);
+      height: 38px;
+      padding: 0 0.75rem;
+      display: grid;
+      grid-template-columns: 92px 46px minmax(0, 1fr);
+      align-items: center;
+      gap: 0.5rem;
+      text-align: left;
+    }
+    body.view-mobile .filter-kpi-card {
+      border-right: none;
+      border-bottom: 1px solid var(--border-row);
+    }
+    .lane-track {
+      position: relative;
+      height: 38px;
+      background-color: var(--bg-track);
+      overflow: visible;
+    }
+
+    .card-feeding-ok {
+      border-top: 3px solid var(--accent-amber);
+    }
+    .card-feeding-soon {
+      border-color: var(--accent-amber);
+      border-top: 3px solid var(--accent-amber);
+    }
+    .card-feeding-alert {
+      background-color: var(--bg-alert-card);
+      border-color: var(--accent-alert);
+      border-top: 3px solid var(--accent-alert);
+    }
+    .card-diaper-ok {
+      border-top: 3px solid var(--accent-blue);
+    }
+    .card-diaper-soon {
+      border-color: var(--accent-blue);
+      border-top: 3px solid var(--accent-blue);
+    }
+    .card-diaper-alert {
+      background-color: var(--bg-alert-card);
+      border-color: var(--accent-alert);
+      border-top: 3px solid var(--accent-alert);
+    }
+
+    .text-primary-v { color: var(--text-primary); }
+    .text-body-v { color: var(--text-body); }
+    .text-secondary-v { color: var(--text-secondary); }
+    .text-muted-v { color: var(--text-muted); }
+    .text-amber-accent { color: var(--accent-amber); }
+    .text-blue-accent { color: var(--accent-blue); }
+    .text-alert-accent { color: var(--accent-alert); }
+    .bg-amber-accent { background-color: var(--accent-amber); color: var(--text-on-accent); }
+    .bg-blue-accent { background-color: var(--accent-blue); color: var(--text-on-accent); }
+    .bg-alert-accent { background-color: var(--accent-alert); color: var(--text-on-accent); }
+    .border-hairline-v { border-color: var(--border-hairline); }
+
+    .badge-amber {
+      background-color: var(--bg-badge-amber);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber);
+    }
+    .badge-breast {
+      background-color: var(--bg-sub);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber);
+    }
+    .badge-blue {
+      background-color: var(--bg-badge-blue);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+    }
+    .badge-poop {
+      background-color: var(--bg-sub);
+      color: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+    }
+    .badge-neutral {
+      background-color: var(--bg-sub);
+      color: var(--text-body);
+      border: 1px solid var(--border-divider);
+    }
+    .badge-memo {
+      background-color: var(--bg-badge-alert);
+      color: var(--accent-alert);
+      border: 1px solid var(--accent-alert);
+    }
+
+    .icon-flat {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon-sm {
+      width: 13px;
+      height: 13px;
+    }
+
+    .timeline-dot {
+      transition: transform 0.15s ease;
+    }
+    .timeline-dot:hover,
+    .timeline-dot.active {
+      transform: translate(-50%, -50%) scale(1.35);
+      z-index: 20;
+    }
+    .toast-enter {
+      animation: toastSlide 0.2s ease forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Smooth Non-Duplicating LED Marquee Ticker (0.8x calm speed) */
+    .ticker-viewport {
+      overflow: hidden;
+      position: relative;
+      flex: 1 1 0%;
+      min-width: 0;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-block;
+      padding-left: 100%;
+      white-space: nowrap;
+      will-change: transform;
+      animation: tickerScroll 30s linear infinite;
+      animation-delay: -2s;
+    }
+    .ticker-viewport:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    .ticker-item {
+      display: inline-block;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+  </style>
+</head>
+<body class="view-pc">
+  <!-- Slim Flat Top Bar -->
+  <header class="sticky top-0 z-30 flat-header shrink-0">
+    <div class="header-inner max-w-[1480px] mx-auto px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center min-w-0">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm font-bold tracking-tight text-primary-v truncate">ぴよログダッシュボード</h1>
+            <span id="clockDisplay" class="text-sm font-bold text-amber-accent tabular-nums">--:--:--</span>
+            <span id="sampleDataTag" class="hidden text-[10px] font-semibold px-1.5 py-0.5 rounded flat-pill">サンプル</span>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-secondary-v tabular-nums">
+            <span id="syncStatusText" class="inline-flex items-center gap-1 text-secondary-v" title="自動更新ステータス">
+              <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-amber-accent inline-block"></span>
+              <span>10s</span>
+            </span>
+            <span class="text-muted-v">·</span>
+            <span id="fetchedAtDisplay" class="text-muted-v" title="最終データ取得時刻">--/-- --:--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+        <button id="viewModeBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium flat-btn transition inline-flex items-center gap-1.5" title="PC表示とスマホ表示を切り替え">
+          <svg id="viewModeIcon" class="icon-flat icon-sm text-blue-accent" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
+          <span id="viewModeLabel">PC</span>
+        </button>
+        <button id="copySummaryBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium flat-btn transition inline-flex items-center gap-1.5" title="直近24時間の引き継ぎ・問診用要約をクリップボードへコピー">
+          <svg class="icon-flat icon-sm text-amber-accent" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+          <span>要約</span>
+        </button>
+        <button id="themeToggleBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium flat-btn transition inline-flex items-center gap-1.5" title="ダークモードとホワイトモードを切り替え">
+          <svg id="themeToggleIcon" class="icon-flat icon-sm text-amber-accent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+          <span id="themeToggleLabel">暗</span>
+        </button>
+        <button id="settingsBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-medium flat-btn transition inline-flex items-center gap-1.5">
+          <svg class="icon-flat icon-sm text-secondary-v" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
+          <span>設定</span>
+        </button>
+        <button id="refreshBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-accent hover:opacity-90 transition inline-flex items-center gap-1.5">
+          <svg id="refreshIcon" class="icon-flat icon-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" /></svg>
+          <span>更新</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <!-- Shown only when opened in a JS-disabled previewer (e.g. iPhone Files Quick Look) -->
+    <div id="jsDisabledNotice" class="flat-card px-3.5 py-2.5 text-xs" style="border-color: var(--accent-alert); background-color: var(--bg-alert-card);">
+      <div class="font-bold text-alert-accent mb-1">プレビュー表示のため操作が制限されています</div>
+      <div class="text-body-v">iPhoneの「ファイル」アプリの標準プレビューではボタン操作やデータ取得が動きません。Androidは<strong>Chrome</strong>、iPhoneは<strong>HTMLビューアアプリ</strong>またはWeb上に配置して<strong>Safari</strong>で開いてください。</div>
+    </div>
+    <!-- Top Bar: LED-Style Scrolling Change Detection Ticker -->
+    <section id="anomalyBar" aria-label="変化検知ティッカー" class="flat-card px-3.5 py-2 flex items-center gap-2.5 overflow-hidden shrink-0">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <svg id="anomalyIcon" class="icon-flat text-amber-accent shrink-0" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+        <span id="anomalyLabel" class="text-[11px] font-bold px-2 py-0.5 rounded badge-amber shrink-0">変化検知</span>
+      </div>
+      <div class="ticker-viewport">
+        <div id="anomalyTickerTrack" class="ticker-track text-xs font-medium text-primary-v">
+          <span class="ticker-item">直近24時間の変化を確認中...</span>
+        </div>
+      </div>
+      <span id="anomalyMeta" class="text-[11px] text-muted-v tabular-nums shrink-0 hidden sm:inline"></span>
+    </section>
+
+    <!-- Row 1: Symmetrical 4-Column Status + ToDo Row -->
+    <section id="statusRow" aria-label="メイン育児ステータスとToDo" class="top-row-grid">
+      <!-- Feeding Card (Cup Icon) -->
+      <article id="feedingCard" class="flat-card card-feeding-ok p-4 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-1.5 mb-1.5">
+            <h2 class="text-xs font-bold tracking-wider text-amber-accent inline-flex items-center gap-1.5">
+              <svg class="icon-flat" viewBox="0 0 24 24"><path d="M5 4h14l-1.5 14a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2L5 4z" /><line x1="6.5" y1="10" x2="17.5" y2="10" /></svg>
+              <span>授乳</span>
+            </h2>
+            <div class="flex items-center gap-1">
+              <span id="nextBreastSideBadge" class="text-[10px] font-bold px-1.5 py-0.5 rounded badge-amber hidden"></span>
+              <span id="feedingSourceTag" class="text-[10px] font-medium px-1.5 py-0.5 rounded flat-pill">自動目安</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-secondary-v">最後の授乳から</p>
+          <p id="feedingElapsed" class="text-3xl font-extrabold tracking-tight text-primary-v tabular-nums mt-0.5">--分</p>
+
+          <div class="mt-2.5 w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--bg-progress);">
+            <div id="feedingProgressBar" class="h-full bg-amber-accent transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div id="feedingLastDetail" class="mt-2.5 text-xs font-medium text-body-v flex flex-wrap items-center gap-x-1.5 gap-y-1">
+            <span>--/-- --:--</span>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-hairline-v flex flex-wrap items-center justify-between gap-1">
+          <span class="text-xs text-secondary-v">目安 <strong id="feedingNextTime" class="text-primary-v tabular-nums">--:--頃</strong></span>
+          <span id="feedingBadge" class="text-[11px] font-bold px-2 py-0.5 rounded badge-amber tabular-nums">--</span>
+        </div>
+      </article>
+
+      <!-- Diaper Card (Toilet Icon) -->
+      <article id="diaperCard" class="flat-card card-diaper-ok p-4 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-1.5 mb-1.5">
+            <h2 class="text-xs font-bold tracking-wider text-blue-accent inline-flex items-center gap-1.5">
+              <svg class="icon-flat" viewBox="0 0 24 24"><path d="M7 4h5a1 1 0 0 1 1 1v6H6V5a1 1 0 0 1 1-1z" /><path d="M6 11h12a1 1 0 0 1 1 1v1a5 5 0 0 1-5 5h-4a4 4 0 0 1-4-4v-3z" /><path d="M9 18v2h6v-2" /></svg>
+              <span>おむつ替え</span>
+            </h2>
+            <span id="diaperSourceTag" class="text-[10px] font-medium px-1.5 py-0.5 rounded flat-pill">自動目安</span>
+          </div>
+          <p class="text-[11px] text-secondary-v">最後のおむつ替えから</p>
+          <p id="diaperElapsed" class="text-3xl font-extrabold tracking-tight text-primary-v tabular-nums mt-0.5">--分</p>
+
+          <div class="mt-2.5 w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--bg-progress);">
+            <div id="diaperProgressBar" class="h-full bg-blue-accent transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div id="diaperLastDetail" class="mt-2.5 text-xs font-medium text-body-v flex flex-wrap items-center gap-x-1.5 gap-y-1">
+            <span>--/-- --:--</span>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-hairline-v flex flex-wrap items-center justify-between gap-1">
+          <span class="text-xs text-secondary-v">目安 <strong id="diaperNextTime" class="text-primary-v tabular-nums">--:--頃</strong></span>
+          <span id="diaperBadge" class="text-[11px] font-bold px-2 py-0.5 rounded badge-blue tabular-nums">--</span>
+        </div>
+      </article>
+
+      <!-- Sleep + Health/Daily Status Card -->
+      <article id="sleepCard" class="flat-card p-4 flex flex-col justify-between gap-2.5">
+        <div>
+          <div class="flex items-center justify-between gap-1.5 mb-1">
+            <h2 class="text-xs font-bold tracking-wider text-secondary-v inline-flex items-center gap-1.5">
+              <svg class="icon-flat text-secondary-v" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+              <span>睡眠・活動</span>
+            </h2>
+            <span id="sleepStatusTag" class="text-[10px] font-medium px-1.5 py-0.5 rounded flat-pill">記録待機</span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2">
+            <p id="sleepElapsed" class="text-xl font-extrabold tracking-tight text-primary-v">記録なし</p>
+            <p id="sleepSubLabel" class="text-[10px] text-muted-v">現在のステータス</p>
+          </div>
+          <p id="sleepLastDetail" class="text-[11px] text-secondary-v mt-0.5 truncate">直近24時間の記録なし</p>
+        </div>
+
+        <div class="pt-2 border-t border-hairline-v grid grid-cols-2 gap-1.5 text-xs">
+          <div id="tempMiniCell" class="flat-sub px-2 py-1.5 flex items-center justify-between gap-1">
+            <span class="text-[10px] text-muted-v shrink-0">体温</span>
+            <strong id="statTempVal" class="text-xs font-bold text-primary-v tabular-nums truncate">--℃</strong>
+          </div>
+          <div class="flat-sub px-2 py-1.5 flex items-center justify-between gap-1">
+            <span class="text-[10px] text-muted-v shrink-0">体重</span>
+            <strong id="statWeightVal" class="text-xs font-bold text-primary-v tabular-nums truncate">--kg</strong>
+          </div>
+          <div class="flat-sub px-2 py-1.5 flex items-center justify-between gap-1">
+            <span class="text-[10px] text-muted-v shrink-0">お風呂</span>
+            <strong id="statBathVal" class="text-xs font-bold text-secondary-v tabular-nums truncate">未</strong>
+          </div>
+          <div class="flat-sub px-2 py-1.5 flex items-center justify-between gap-1">
+            <span class="text-[10px] text-muted-v shrink-0">くすり</span>
+            <strong id="statMedVal" class="text-xs font-bold text-secondary-v tabular-nums truncate">なし</strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- ToDo Card (Custom1/2/3 Auto-Sync) -->
+      <article class="flat-card checklist-card p-4">
+        <div class="flex items-center justify-between mb-2 shrink-0">
+          <h2 class="text-xs font-bold tracking-wider text-primary-v inline-flex items-center gap-1.5">
+            <svg class="icon-flat text-secondary-v" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+            <span>ToDo</span>
+          </h2>
+          <span id="todoStatusBadge" class="text-[10px] text-muted-v tabular-nums">24h目標</span>
+        </div>
+
+        <form id="checklistForm" class="flex gap-1.5 mb-1.5 shrink-0">
+          <input id="checklistInput" type="text" placeholder="項目を追加" class="flex-1 min-w-0 px-2.5 py-1 text-xs rounded-lg flat-input" />
+          <button type="submit" class="px-2.5 py-1 rounded-lg text-xs font-semibold flat-btn shrink-0 transition">追加</button>
+        </form>
+
+        <div class="scroll-box pr-0.5">
+          <ul id="checklistItems" class="space-y-1 text-xs"></ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Row 2: Seamless 5-Row 24h Summary & Timeline Table -->
+    <section aria-label="直近24時間のまとめ" class="flat-card unified-24h-card p-4 gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-3 min-w-0">
+          <h2 class="text-xs font-bold tracking-wider text-primary-v inline-flex items-center gap-1.5 shrink-0">
+            <svg class="icon-flat text-secondary-v" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 16 14" /></svg>
+            <span>直近24時間のまとめ</span>
+          </h2>
+          <div id="timelineInspector" class="text-xs text-body-v flex flex-wrap items-center gap-1.5 min-w-0">
+            <span class="text-muted-v">マーカーに触れると詳細を表示</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="fusedFilterCards" class="swimlane-table">
+        <!-- Row 1: Formula -->
+        <div class="swimlane-row" data-row-type="Formula">
+          <div id="filterCardFormula" class="filter-kpi-card w-full">
+            <span class="inline-flex items-center gap-2 min-w-0">
+              <svg class="icon-flat text-amber-accent shrink-0" viewBox="0 0 24 24"><path d="M10 2h4M11 2v3l-3 3v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V8l-3-3V2" /></svg>
+              <span class="text-xs font-semibold text-primary-v truncate">ミルク</span>
+            </span>
+            <strong id="sumFormulaCount" class="text-base font-extrabold text-amber-accent tabular-nums text-right">0回</strong>
+            <span class="inline-flex items-center justify-between gap-1.5 min-w-0">
+              <span id="sumFormulaMl" class="text-xs font-semibold text-secondary-v tabular-nums truncate">0 ml</span>
+            </span>
+          </div>
+          <div id="laneFormula" class="lane-track select-none"></div>
+        </div>
+
+        <!-- Row 2: BreastFeeding -->
+        <div class="swimlane-row" data-row-type="BreastFeeding">
+          <div id="filterCardBreast" class="filter-kpi-card w-full">
+            <span class="inline-flex items-center gap-2 min-w-0">
+              <svg class="icon-flat text-amber-accent shrink-0" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="2.5" /></svg>
+              <span class="text-xs font-semibold text-primary-v truncate">母乳</span>
+            </span>
+            <strong id="sumBreastCount" class="text-base font-extrabold text-amber-accent tabular-nums text-right">0回</strong>
+            <span class="inline-flex items-center justify-between gap-1.5 min-w-0">
+              <span id="sumBreastDetail" class="text-xs text-secondary-v tabular-nums truncate">0ml・0分</span>
+            </span>
+          </div>
+          <div id="laneBreastFeeding" class="lane-track select-none"></div>
+        </div>
+
+        <!-- Row 3: ExpressedBreastMilk -->
+        <div class="swimlane-row" data-row-type="ExpressedBreastMilk">
+          <div id="filterCardExpressed" class="filter-kpi-card w-full">
+            <span class="inline-flex items-center gap-2 min-w-0">
+              <svg class="icon-flat text-amber-accent shrink-0" viewBox="0 0 24 24"><path d="M9 3h6M10 3v4l-4 7a4 4 0 0 0 3.5 6h5a4 4 0 0 0 3.5-6l-4-7V3" /><line x1="8" y1="15" x2="16" y2="15" /></svg>
+              <span class="text-xs font-semibold text-primary-v truncate">搾母乳</span>
+            </span>
+            <strong id="sumExpressedCount" class="text-base font-extrabold text-amber-accent tabular-nums text-right">0回</strong>
+            <span class="inline-flex items-center justify-between gap-1.5 min-w-0">
+              <span id="sumExpressedMl" class="text-xs font-semibold text-secondary-v tabular-nums truncate">0 ml</span>
+            </span>
+          </div>
+          <div id="laneExpressedBreastMilk" class="lane-track select-none"></div>
+        </div>
+
+        <!-- Row 4: Pee -->
+        <div class="swimlane-row" data-row-type="Pee">
+          <div id="peeSummaryTile" class="filter-kpi-card w-full">
+            <span class="inline-flex items-center gap-2 min-w-0">
+              <svg class="icon-flat text-blue-accent shrink-0" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></svg>
+              <span class="text-xs font-semibold text-primary-v truncate">おしっこ</span>
+            </span>
+            <strong id="sumPeeCount" class="text-base font-extrabold text-blue-accent tabular-nums text-right">0回</strong>
+            <span class="inline-flex items-center justify-end gap-1.5 min-w-0">
+              <span id="peePaceBadge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-alert-accent hidden shrink-0">--</span>
+            </span>
+          </div>
+          <div id="lanePee" class="lane-track select-none"></div>
+        </div>
+
+        <!-- Row 5: Poop -->
+        <div class="swimlane-row" data-row-type="Poop">
+          <div id="poopSummaryTile" class="filter-kpi-card w-full">
+            <span class="inline-flex items-center gap-2 min-w-0">
+              <svg class="icon-flat text-blue-accent shrink-0" viewBox="0 0 24 24"><path d="M5 18h14a3 3 0 0 0 0-6h-1a4 4 0 0 0-7.6-1.5A3 3 0 0 0 5 12a3 3 0 0 0 0 6z" /></svg>
+              <span class="text-xs font-semibold text-primary-v truncate">うんち</span>
+            </span>
+            <strong id="sumPoopCount" class="text-base font-extrabold text-blue-accent tabular-nums text-right">0回</strong>
+            <span class="inline-flex items-center justify-between gap-1.5 min-w-0">
+              <span id="poopElapsed" class="text-xs text-secondary-v tabular-nums truncate">--</span>
+              <span id="poopStatusBadge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-alert-accent hidden shrink-0">--</span>
+            </span>
+          </div>
+          <div id="lanePoop" class="lane-track select-none"></div>
+        </div>
+      </div>
+
+      <!-- Shared 24-Hour Axis (h format) -->
+      <div class="swimlane-axis-row shrink-0">
+        <div class="swimlane-axis-spacer text-[11px] text-muted-v tabular-nums" id="timelineRangeLabel">--/-- --:-- 〜 --/-- --:--</div>
+        <div id="timelineAxis" class="relative h-4 text-[10px] text-muted-v tabular-nums"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Flat Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="flat-card max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-5 text-primary-v">
+      <div class="flex items-center justify-between border-b border-hairline-v pb-3">
+        <h2 id="settingsModalTitle" class="text-sm font-bold text-primary-v">ダッシュボード設定・データ読込</h2>
+        <button id="closeSettingsBtn" type="button" class="w-8 h-8 rounded-lg flat-btn-sub flex items-center justify-center text-base" aria-label="閉じる">✕</button>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <label for="feedUrlInput" class="block text-xs font-semibold text-secondary-v">ぴよログ データフィードURL</label>
+          <div class="flex items-center gap-2.5">
+            <button id="pasteUrlBtn" type="button" class="text-[11px] text-amber-accent hover:opacity-80 underline">貼り付け</button>
+            <button id="toggleUrlVisBtn" type="button" class="text-[11px] text-secondary-v hover:text-primary-v underline">表示</button>
+          </div>
+        </div>
+        <input id="feedUrlInput" type="url" inputmode="url" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="https://feed.piyolog.com/v1/feed/24h/..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-lg flat-input font-mono url-masked" />
+        <p class="text-[11px] text-muted-v">URLはこのブラウザ内のみに保存され、外部へ送信されません。</p>
+      </div>
+
+      <div class="space-y-3 flat-sub p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-primary-v">アラート目安の計算方法</span>
+          <select id="intervalModeSelect" class="text-xs rounded-lg flat-input px-2.5 py-1.5">
+            <option value="auto">自動（直近の平均間隔）</option>
+            <option value="manual">手動（固定時間でアラート）</option>
+          </select>
+        </div>
+        <div id="manualIntervalFields" class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="manualFeedingMin" class="block text-[11px] text-secondary-v mb-1">授乳の目安（分）</label>
+            <input id="manualFeedingMin" type="number" min="30" max="480" step="10" class="w-full px-2.5 py-1.5 text-sm rounded-lg flat-input" />
+          </div>
+          <div>
+            <label for="manualDiaperMin" class="block text-[11px] text-secondary-v mb-1">おむつの目安（分）</label>
+            <input id="manualDiaperMin" type="number" min="30" max="480" step="10" class="w-full px-2.5 py-1.5 text-sm rounded-lg flat-input" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <label for="autoRefreshSelect" class="text-xs font-semibold text-secondary-v">自動更新間隔</label>
+        <select id="autoRefreshSelect" class="text-xs rounded-lg flat-input px-2.5 py-1.5">
+          <option value="10">10秒ごと</option>
+          <option value="30">30秒ごと</option>
+          <option value="60">1分ごと</option>
+          <option value="300">5分ごと</option>
+          <option value="0">OFF</option>
+        </select>
+      </div>
+
+      <div class="space-y-2 border-t border-hairline-v pt-4">
+        <div class="flex items-center justify-between">
+          <label for="jsonPasteInput" class="text-xs font-semibold text-secondary-v">JSONデータを直接貼り付けて反映</label>
+          <label class="text-xs font-medium text-amber-accent hover:opacity-80 cursor-pointer underline">
+            ファイル選択
+            <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+        <textarea id="jsonPasteInput" rows="3" placeholder='{"schema_version": 1, "records": [...]}' class="w-full px-3 py-2 text-xs font-mono rounded-lg flat-input"></textarea>
+        <button id="applyJsonBtn" type="button" class="w-full py-2 rounded-lg text-xs font-semibold flat-btn transition">貼り付けたJSONを反映</button>
+      </div>
+
+      <div class="flex justify-end gap-2 border-t border-hairline-v pt-3">
+        <button id="cancelSettingsBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-semibold flat-btn-sub transition">キャンセル</button>
+        <button id="saveSettingsBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-amber-accent hover:opacity-90 transition">設定を保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessible Toast Container -->
+  <div id="toastContainer" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <script>
+    "use strict";
+    (function hideJsNotice() {
+      const notice = document.getElementById("jsDisabledNotice");
+      if (notice) notice.style.display = "none";
+    })();
+
+    // =========================================================================
+    // Flat Inline SVG Icon Snippets
+    // =========================================================================
+    const SVG_ICONS = {
+      Formula: '<svg class="icon-flat icon-sm inline-block" viewBox="0 0 24 24"><path d="M10 2h4M11 2v3l-3 3v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V8l-3-3V2" /></svg>',
+      BreastFeeding: '<svg class="icon-flat icon-sm inline-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="2.5" /></svg>',
+      ExpressedBreastMilk: '<svg class="icon-flat icon-sm inline-block" viewBox="0 0 24 24"><path d="M9 3h6M10 3v4l-4 7a4 4 0 0 0 3.5 6h5a4 4 0 0 0 3.5-6l-4-7V3" /><line x1="8" y1="15" x2="16" y2="15" /></svg>',
+      Pee: '<svg class="icon-flat icon-sm inline-block" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></svg>',
+      Poop: '<svg class="icon-flat icon-sm inline-block" viewBox="0 0 24 24"><path d="M5 18h14a3 3 0 0 0 0-6h-1a4 4 0 0 0-7.6-1.5A3 3 0 0 0 5 12a3 3 0 0 0 0 6z" /></svg>',
+      Sleep: '<svg class="icon-flat icon-sm inline-block" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>',
+      WakeUp: '<svg class="icon-flat icon-sm inline-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2" /></svg>',
+      Other: '<svg class="icon-flat icon-sm inline-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /></svg>'
+    };
+
+    const THEME_ICONS = {
+      sun: '<circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />',
+      moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />'
+    };
+
+    const VIEW_ICONS = {
+      pc: '<rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" />',
+      mobile: '<rect x="5" y="2" width="14" height="20" rx="2" /><line x1="12" y1="18" x2="12.01" y2="18" />'
+    };
+
+    // =========================================================================
+    // Privacy-Safe Dynamic Sample Data (No Hardcoded Personal URL / Records)
+    // =========================================================================
+    function createSampleFeedData() {
+      const nowMs = Date.now();
+      const minsAgo = (m) => new Date(nowMs - m * 60000).toISOString();
+      return {
+        schema_version: 1,
+        generated_at: new Date(nowMs).toISOString(),
+        range: {
+          from: new Date(nowMs - 24 * 60 * 60000).toISOString(),
+          to: new Date(nowMs).toISOString()
+        },
+        records: [
+          { event_id: "demo-01", datetime: minsAgo(1320), type: "Pee" },
+          { event_id: "demo-02", datetime: minsAgo(1290), type: "Formula", value: { value: 100, unit: "ml" } },
+          { event_id: "demo-03", datetime: minsAgo(1110), type: "Pee" },
+          { event_id: "demo-04", datetime: minsAgo(1080), type: "BreastFeeding", last: "left", leftTime: 480, rightTime: 420, value: { value: 80, unit: "ml" } },
+          { event_id: "demo-05", datetime: minsAgo(900), type: "Poop", details: { amount: "normal" } },
+          { event_id: "demo-06", datetime: minsAgo(870), type: "ExpressedBreastMilk", value: { value: 90, unit: "ml" } },
+          { event_id: "demo-07", datetime: minsAgo(750), type: "Temperature", value: { value: 36.7, unit: "celsius" } },
+          { event_id: "demo-08", datetime: minsAgo(740), type: "Weight", value: { value: 4.85, unit: "kg" } },
+          { event_id: "demo-09", datetime: minsAgo(690), type: "Pee" },
+          { event_id: "demo-10", datetime: minsAgo(660), type: "Formula", value: { value: 120, unit: "ml" } },
+          { event_id: "demo-11", datetime: minsAgo(520), type: "Bath" },
+          { event_id: "demo-12", datetime: minsAgo(480), type: "Pee" },
+          { event_id: "demo-13", datetime: minsAgo(450), type: "BreastFeeding", last: "right", leftTime: 360, rightTime: 420 },
+          { event_id: "demo-14", datetime: minsAgo(360), type: "Poop", details: { amount: "small" } },
+          { event_id: "demo-15", datetime: minsAgo(270), type: "Pee" },
+          { event_id: "demo-16", datetime: minsAgo(250), type: "Formula", value: { value: 110, unit: "ml" } },
+          { event_id: "demo-17", datetime: minsAgo(140), type: "Sleep" },
+          { event_id: "demo-18", datetime: minsAgo(85), type: "Pee" },
+          { event_id: "demo-19", datetime: minsAgo(65), type: "WakeUp" },
+          { event_id: "demo-20", datetime: minsAgo(50), type: "Formula", value: { value: 100, unit: "ml" }, memo: "よく飲んだ" },
+          { event_id: "demo-c1", datetime: minsAgo(310), type: "Custom1" },
+          { event_id: "demo-c2", datetime: minsAgo(125), type: "Custom2" }
+        ]
+      };
+    }
+
+    const CUSTOM_TODO_MAP = {
+      "chk-1": "Custom1",
+      "chk-2": "Custom2",
+      "chk-3": "Custom3"
+    };
+
+    const DEFAULT_TODO_TARGET_HOURS = {
+      "chk-1": 24,
+      "chk-2": 24,
+      "chk-3": 24
+    };
+
+    const DEFAULT_CHECKLIST = [
+      { id: "chk-1", text: "哺乳瓶の除菌液入れ替え", lastManualAt: null, customType: "Custom1", targetHours: 24 },
+      { id: "chk-2", text: "ポットのお湯補充", lastManualAt: null, customType: "Custom2", targetHours: 24 },
+      { id: "chk-3", text: "空気清浄機の水補充", lastManualAt: null, customType: "Custom3", targetHours: 24 }
+    ];
+
+    const STORAGE_KEYS = {
+      settings: "piyolog_dash_settings_v8",
+      checklist: "piyolog_dash_checklist_v2"
+    };
+
+    // =========================================================================
+    // Application State
+    // =========================================================================
+    const state = {
+      feedData: createSampleFeedData(),
+      isSampleData: true,
+      lastTickerText: "",
+      selectedEventId: null,
+      theme: "dark",
+      viewMode: "pc",
+      isFetching: false,
+      settings: {
+        feedUrl: "",
+        intervalMode: "auto",
+        manualFeedingMin: 180,
+        manualDiaperMin: 180,
+        autoRefreshSec: 10
+      },
+      checklist: DEFAULT_CHECKLIST.map(item => ({ ...item })),
+      autoRefreshTimerId: null,
+      clockTimerId: null,
+      minuteRefreshTimerId: null
+    };
+
+    // =========================================================================
+    // Storage Helpers (Safe try/catch)
+    // =========================================================================
+    function loadStoredState() {
+      state.viewMode = window.innerWidth < 900 ? "mobile" : "pc";
+      try {
+        const rawSettings = localStorage.getItem(STORAGE_KEYS.settings);
+        if (rawSettings) {
+          const parsed = JSON.parse(rawSettings);
+          state.settings = { ...state.settings, ...parsed };
+          if (parsed.theme === "light" || parsed.theme === "dark") state.theme = parsed.theme;
+          if (parsed.viewMode === "pc" || parsed.viewMode === "mobile") state.viewMode = parsed.viewMode;
+        }
+        const rawChecklist = localStorage.getItem(STORAGE_KEYS.checklist);
+        if (rawChecklist) {
+          const parsedList = JSON.parse(rawChecklist);
+          if (Array.isArray(parsedList)) {
+            state.checklist = parsedList.map(i => ({
+              ...i,
+              text: i.text === "空気清浄機の加湿水補充" ? "空気清浄機の水補充" : i.text,
+              customType: i.customType || CUSTOM_TODO_MAP[i.id] || null,
+              targetHours: i.targetHours || DEFAULT_TODO_TARGET_HOURS[i.id] || null
+            }));
+          }
+        }
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function saveSettingsToStorage() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEYS.settings,
+          JSON.stringify({ ...state.settings, theme: state.theme, viewMode: state.viewMode })
+        );
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    function saveChecklistToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.checklist, JSON.stringify(state.checklist));
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    // =========================================================================
+    // Date / Time Helpers (JST Fixed, NaN-Safe)
+    // =========================================================================
+    const WEEKDAYS_JA = ["日", "月", "火", "水", "木", "金", "土"];
+
+    function safeTimestamp(dateInput) {
+      const ms = dateInput instanceof Date ? dateInput.getTime() : new Date(dateInput).getTime();
+      return Number.isFinite(ms) ? ms : null;
+    }
+
+    function toJstParts(dateInput) {
+      const ms = safeTimestamp(dateInput);
+      const safeMs = ms !== null ? ms : Date.now();
+      const jst = new Date(safeMs + 9 * 60 * 60 * 1000);
+      return {
+        year: jst.getUTCFullYear(),
+        month: jst.getUTCMonth() + 1,
+        day: jst.getUTCDate(),
+        weekday: WEEKDAYS_JA[jst.getUTCDay()],
+        hours: jst.getUTCHours(),
+        minutes: jst.getUTCMinutes(),
+        seconds: jst.getUTCSeconds()
+      };
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function formatJstShort(dateInput) {
+      const p = toJstParts(dateInput);
+      return `${p.month}/${p.day}(${p.weekday}) ${pad2(p.hours)}:${pad2(p.minutes)}`;
+    }
+
+    function formatJstCompact(dateInput) {
+      const p = toJstParts(dateInput);
+      return `${p.month}/${p.day} ${pad2(p.hours)}:${pad2(p.minutes)}`;
+    }
+
+    function formatJstTime(dateInput) {
+      const p = toJstParts(dateInput);
+      return `${pad2(p.hours)}:${pad2(p.minutes)}`;
+    }
+
+    function formatJstClock(dateInput) {
+      const p = toJstParts(dateInput);
+      return `${pad2(p.hours)}:${pad2(p.minutes)}:${pad2(p.seconds)}`;
+    }
+
+    function formatDurationMinutes(totalMin) {
+      if (!Number.isFinite(totalMin)) return "--分";
+      const safe = Math.max(0, Math.round(totalMin));
+      const h = Math.floor(safe / 60);
+      const m = safe % 60;
+      if (h > 0 && m > 0) return `${h}時間${m}分`;
+      if (h > 0) return `${h}時間`;
+      return `${m}分`;
+    }
+
+    function isDaytimeJst(dateInput) {
+      const h = toJstParts(dateInput).hours;
+      return h >= 6 && h < 18;
+    }
+
+    // =========================================================================
+    // Record Metadata & Analytics (NaN-Safe)
+    // =========================================================================
+    const AMOUNT_LABELS = { small: "少量", normal: "普通", large: "多め" };
+
+    function getRecordMeta(rec) {
+      switch (rec.type) {
+        case "Formula":
+          return {
+            label: "ミルク",
+            svg: SVG_ICONS.Formula,
+            dotStyle: "background-color: var(--accent-amber);",
+            badgeClass: "badge-amber",
+            category: "feeding"
+          };
+        case "BreastFeeding":
+          return {
+            label: "母乳",
+            svg: SVG_ICONS.BreastFeeding,
+            dotStyle: "background-color: var(--bg-track); border: 2px solid var(--accent-amber);",
+            badgeClass: "badge-breast",
+            category: "feeding"
+          };
+        case "ExpressedBreastMilk":
+          return {
+            label: "搾母乳",
+            svg: SVG_ICONS.ExpressedBreastMilk,
+            dotStyle: "background-color: var(--bg-badge-amber); border: 2px solid var(--accent-amber);",
+            badgeClass: "badge-amber",
+            category: "feeding"
+          };
+        case "Pee":
+          return {
+            label: "おしっこ",
+            svg: SVG_ICONS.Pee,
+            dotStyle: "background-color: var(--accent-blue);",
+            badgeClass: "badge-blue",
+            category: "diaper"
+          };
+        case "Poop":
+          return {
+            label: "うんち",
+            svg: SVG_ICONS.Poop,
+            dotStyle: "background-color: var(--bg-track); border: 2px solid var(--accent-blue);",
+            badgeClass: "badge-poop",
+            category: "diaper"
+          };
+        case "Sleep":
+          return {
+            label: "寝る",
+            svg: SVG_ICONS.Sleep,
+            dotStyle: "background-color: var(--text-primary);",
+            badgeClass: "badge-neutral",
+            category: "sleep"
+          };
+        case "WakeUp":
+          return {
+            label: "起きる",
+            svg: SVG_ICONS.WakeUp,
+            dotStyle: "background-color: var(--text-secondary);",
+            badgeClass: "badge-neutral",
+            category: "sleep"
+          };
+        default:
+          return {
+            label: rec.type || "その他",
+            svg: SVG_ICONS.Other,
+            dotStyle: "background-color: var(--text-muted);",
+            badgeClass: "badge-neutral",
+            category: "other"
+          };
+      }
+    }
+
+    function describeRecordDetail(rec) {
+      const parts = [];
+      if (rec.type === "BreastFeeding") {
+        const lMin = Number.isFinite(rec.leftTime) ? Math.round(rec.leftTime / 60) : 0;
+        const rMin = Number.isFinite(rec.rightTime) ? Math.round(rec.rightTime / 60) : 0;
+        if (lMin > 0 || rMin > 0) parts.push(`左${lMin}分・右${rMin}分`);
+        if (rec.value && Number.isFinite(rec.value.value)) parts.push(`${rec.value.value}${rec.value.unit || "ml"}`);
+      } else if (rec.type === "Formula" || rec.type === "ExpressedBreastMilk") {
+        if (rec.value && Number.isFinite(rec.value.value)) parts.push(`${rec.value.value}${rec.value.unit || "ml"}`);
+      } else if (rec.type === "Poop") {
+        const amt = rec.details && rec.details.amount ? (AMOUNT_LABELS[rec.details.amount] || rec.details.amount) : "";
+        if (amt) parts.push(amt);
+      }
+      return parts.join(" / ");
+    }
+
+    function computeAnalytics(feedData) {
+      // Filter out any malformed records with invalid datetime
+      const records = [...(feedData.records || [])]
+        .filter(r => r && safeTimestamp(r.datetime) !== null)
+        .sort((a, b) => safeTimestamp(a.datetime) - safeTimestamp(b.datetime));
+
+      const feedingRecords = records.filter(
+        r => r.type === "Formula" || r.type === "BreastFeeding" || r.type === "ExpressedBreastMilk"
+      );
+      const feedingSessions = [];
+      for (const rec of feedingRecords) {
+        const ts = safeTimestamp(rec.datetime);
+        const prev = feedingSessions[feedingSessions.length - 1];
+        if (prev && (ts - prev.endMs) <= 20 * 60 * 1000) {
+          prev.endMs = ts;
+          prev.records.push(rec);
+        } else {
+          feedingSessions.push({ startMs: ts, endMs: ts, records: [rec] });
+        }
+      }
+
+      let avgFeedingIntervalMin = 180;
+      if (feedingSessions.length >= 2) {
+        let sumGap = 0;
+        for (let i = 1; i < feedingSessions.length; i++) {
+          sumGap += (feedingSessions[i].startMs - feedingSessions[i - 1].startMs) / 60000;
+        }
+        avgFeedingIntervalMin = Math.max(30, Math.round(sumGap / (feedingSessions.length - 1)));
+      }
+
+      const diaperRecords = records.filter(r => r.type === "Pee" || r.type === "Poop");
+      let avgDiaperIntervalMin = 180;
+      if (diaperRecords.length >= 2) {
+        let sumGap = 0;
+        for (let i = 1; i < diaperRecords.length; i++) {
+          sumGap += (safeTimestamp(diaperRecords[i].datetime) - safeTimestamp(diaperRecords[i - 1].datetime)) / 60000;
+        }
+        avgDiaperIntervalMin = Math.max(30, Math.round(sumGap / (diaperRecords.length - 1)));
+      }
+
+      const peeRecords = records.filter(r => r.type === "Pee");
+      const poopRecords = records.filter(r => r.type === "Poop");
+      const formulaRecords = records.filter(r => r.type === "Formula" && r.value && Number.isFinite(r.value.value));
+      const memoRecords = records.filter(r => r.memo && String(r.memo).trim().length > 0).reverse();
+      const sleepRecords = records.filter(r => r.type === "Sleep" || r.type === "WakeUp");
+      const tempRecords = records.filter(r => r.type === "Temperature" && r.value && Number.isFinite(r.value.value));
+      const weightRecords = records.filter(r => r.type === "Weight" && r.value && Number.isFinite(r.value.value));
+      const bathRecords = records.filter(r => r.type === "Bath");
+      const medRecords = records.filter(r => r.type === "Medicine");
+      const lastBreastWithSide = [...records].reverse().find(r => r.type === "BreastFeeding" && (r.last === "left" || r.last === "right")) || null;
+      const customLatest = {};
+      records.forEach(r => {
+        if (r.type === "Custom1" || r.type === "Custom2" || r.type === "Custom3") {
+          customLatest[r.type] = r;
+        }
+      });
+
+      let formulaCount = 0, formulaMl = 0, breastCount = 0, breastMl = 0, breastSec = 0;
+      let expressedCount = 0, expressedMl = 0, peeCount = 0, poopCount = 0;
+      const poopAmounts = {};
+
+      for (const rec of records) {
+        if (rec.type === "Formula") {
+          formulaCount++;
+          if (rec.value && Number.isFinite(rec.value.value)) formulaMl += rec.value.value;
+        } else if (rec.type === "BreastFeeding") {
+          breastCount++;
+          if (rec.value && Number.isFinite(rec.value.value)) breastMl += rec.value.value;
+          if (Number.isFinite(rec.leftTime)) breastSec += rec.leftTime;
+          if (Number.isFinite(rec.rightTime)) breastSec += rec.rightTime;
+        } else if (rec.type === "ExpressedBreastMilk") {
+          expressedCount++;
+          if (rec.value && Number.isFinite(rec.value.value)) expressedMl += rec.value.value;
+        } else if (rec.type === "Pee") {
+          peeCount++;
+        } else if (rec.type === "Poop") {
+          poopCount++;
+          const key = rec.details && rec.details.amount ? (AMOUNT_LABELS[rec.details.amount] || rec.details.amount) : "記録あり";
+          poopAmounts[key] = (poopAmounts[key] || 0) + 1;
+        }
+      }
+
+      return {
+        records,
+        feedingRecords,
+        feedingSessions,
+        formulaRecords,
+        avgFeedingIntervalMin,
+        lastFeeding: feedingRecords[feedingRecords.length - 1] || null,
+        diaperRecords,
+        peeRecords,
+        poopRecords,
+        avgDiaperIntervalMin,
+        lastDiaper: diaperRecords[diaperRecords.length - 1] || null,
+        lastPee: peeRecords[peeRecords.length - 1] || null,
+        lastPoop: poopRecords[poopRecords.length - 1] || null,
+        sleepRecords,
+        lastSleep: sleepRecords[sleepRecords.length - 1] || null,
+        tempRecords,
+        lastTemp: tempRecords[tempRecords.length - 1] || null,
+        lastWeight: weightRecords[weightRecords.length - 1] || null,
+        bathRecords,
+        lastBath: bathRecords[bathRecords.length - 1] || null,
+        lastMed: medRecords[medRecords.length - 1] || null,
+        lastBreastWithSide,
+        customLatest,
+        memoRecords,
+        totals: {
+          formulaCount,
+          formulaMl,
+          breastCount,
+          breastMl,
+          breastMin: Math.round(breastSec / 60),
+          expressedCount,
+          expressedMl,
+          peeCount,
+          poopCount,
+          poopAmounts,
+          sessionCount: feedingSessions.length
+        }
+      };
+    }
+
+    // =========================================================================
+    // UI Helpers
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const styles = {
+        info: "flat-card text-primary-v",
+        success: "flat-card text-amber-accent",
+        warning: "flat-card text-amber-accent",
+        error: "badge-memo"
+      };
+      el.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium ${styles[type] || styles.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.2s ease";
+        setTimeout(() => el.remove(), 220);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatRefreshLabel(sec) {
+      const s = Number(sec) || 0;
+      if (s === 0) return "手動";
+      if (s < 60) return `${s}s`;
+      return `${Math.round(s / 60)}m`;
+    }
+
+    function updateSyncStatus(text, tone = "normal") {
+      const el = document.getElementById("syncStatusText");
+      const dotStyle = tone === "alert"
+        ? "background-color: var(--accent-alert);"
+        : (tone === "blue" ? "background-color: var(--accent-blue);" : (tone === "muted" ? "background-color: var(--text-muted);" : "background-color: var(--accent-amber);"));
+      el.innerHTML = `<span id="syncDot" class="w-1.5 h-1.5 rounded-full inline-block" style="${dotStyle}"></span><span>${escapeHtml(text)}</span>`;
+    }
+
+    function applyThemeUi() {
+      const isLight = state.theme === "light";
+      document.body.classList.toggle("theme-light", isLight);
+      document.getElementById("themeToggleLabel").textContent = isLight ? "明" : "暗";
+      document.getElementById("themeToggleIcon").innerHTML = isLight ? THEME_ICONS.moon : THEME_ICONS.sun;
+    }
+
+    function applyViewModeUi() {
+      const isMobile = state.viewMode === "mobile";
+      document.body.classList.toggle("view-mobile", isMobile);
+      document.body.classList.toggle("view-pc", !isMobile);
+      document.body.classList.toggle("force-pc", !isMobile && window.innerWidth < 900);
+      document.getElementById("viewModeLabel").textContent = isMobile ? "スマホ" : "PC";
+      document.getElementById("viewModeIcon").innerHTML = isMobile ? VIEW_ICONS.mobile : VIEW_ICONS.pc;
+    }
+
+    // =========================================================================
+    // Rendering Functions (Separated: Clock vs Time-Sensitive vs Full Data)
+    // =========================================================================
+    function renderTimeSensitiveViews() {
+      const now = new Date();
+      const analytics = computeAnalytics(state.feedData);
+
+      document.getElementById("clockDisplay").textContent = formatJstClock(now);
+      document.getElementById("fetchedAtDisplay").textContent = formatJstCompact(state.feedData.generated_at);
+      document.getElementById("sampleDataTag").classList.toggle("hidden", !state.isSampleData);
+
+      renderAnomalyBar(analytics, now);
+      renderFeedingCard(analytics, now);
+      renderDiaperCard(analytics, now);
+      renderSleepCard(analytics, now);
+      renderHealthDailyStatus(analytics, now);
+      renderSummaryCard(analytics, now);
+      renderChecklist(analytics, now);
+    }
+
+    function renderAll() {
+      const now = new Date();
+      const analytics = computeAnalytics(state.feedData);
+
+      document.getElementById("clockDisplay").textContent = formatJstClock(now);
+      document.getElementById("fetchedAtDisplay").textContent = formatJstCompact(state.feedData.generated_at);
+      document.getElementById("sampleDataTag").classList.toggle("hidden", !state.isSampleData);
+
+      renderAnomalyBar(analytics, now);
+      renderFeedingCard(analytics, now);
+      renderDiaperCard(analytics, now);
+      renderSleepCard(analytics, now);
+      renderHealthDailyStatus(analytics, now);
+      renderSummaryCard(analytics, now);
+      renderTimeline(state.feedData, analytics.records);
+      renderChecklist(analytics, now);
+    }
+
+    function renderAnomalyBar(analytics, now) {
+      const bar = document.getElementById("anomalyBar");
+      const icon = document.getElementById("anomalyIcon");
+      const label = document.getElementById("anomalyLabel");
+      const metaEl = document.getElementById("anomalyMeta");
+      const trackEl = document.getElementById("anomalyTickerTrack");
+
+      const alerts = [];
+
+      if (analytics.lastTemp && analytics.lastTemp.value.value >= 37.5) {
+        alerts.push({
+          level: "alert",
+          msg: `${formatJstTime(analytics.lastTemp.datetime)}の体温が ${analytics.lastTemp.value.value.toFixed(1)}℃ です`,
+          tag: "発熱注意"
+        });
+      }
+
+      const peeCount = analytics.totals.peeCount;
+      const lastPeeElapsedMin = analytics.lastPee
+        ? Math.max(0, Math.round((now.getTime() - safeTimestamp(analytics.lastPee.datetime)) / 60000))
+        : null;
+      if (peeCount < 6) {
+        alerts.push({ level: "alert", msg: `おしっこ回数が24時間で${peeCount}回と少なめです（目安6回以上）`, tag: "排尿注意" });
+      } else if (lastPeeElapsedMin !== null && lastPeeElapsedMin >= 360) {
+        alerts.push({ level: "alert", msg: `最後のおしっこから${formatDurationMinutes(lastPeeElapsedMin)}空いています（${formatJstTime(analytics.lastPee.datetime)}以降記録なし）`, tag: "排尿間隔" });
+      }
+
+      const avgFormulaMl = analytics.formulaRecords.length > 0
+        ? Math.round(analytics.totals.formulaMl / analytics.formulaRecords.length)
+        : 0;
+      if (analytics.memoRecords.length > 0) {
+        const m = analytics.memoRecords[0];
+        const mVal = m.value && Number.isFinite(m.value.value) ? m.value.value : null;
+        const avgDiffNote = (m.type === "Formula" && mVal !== null && avgFormulaMl > 0)
+          ? `・平均${avgFormulaMl}ml比 ${mVal >= avgFormulaMl ? "+" : ""}${mVal - avgFormulaMl}ml`
+          : "";
+        alerts.push({
+          level: "alert",
+          msg: `${formatJstTime(m.datetime)}の${getRecordMeta(m).label}${mVal ? "(" + mVal + "ml" + avgDiffNote + ")" : ""}にメモ「${m.memo}」あり`,
+          tag: "メモ検知"
+        });
+      }
+
+      if (analytics.formulaRecords.length >= 3 && avgFormulaMl > 0) {
+        let maxDevRec = null;
+        let maxDevRatio = 0;
+        analytics.formulaRecords.forEach(r => {
+          const ratio = Math.abs(r.value.value - avgFormulaMl) / avgFormulaMl;
+          if (ratio > maxDevRatio) {
+            maxDevRatio = ratio;
+            maxDevRec = r;
+          }
+        });
+        if (maxDevRec && maxDevRatio >= 0.30) {
+          const diff = maxDevRec.value.value - avgFormulaMl;
+          alerts.push({
+            level: "warn",
+            msg: `${formatJstTime(maxDevRec.datetime)}のミルク量が${maxDevRec.value.value}ml（24時間平均${avgFormulaMl}mlより${Math.abs(diff)}ml${diff > 0 ? "多め" : "少なめ"}）`,
+            tag: "量の変化"
+          });
+        }
+      }
+
+      if (analytics.feedingSessions.length >= 3) {
+        let maxGapShift = 0;
+        let shiftSess = null;
+        let shiftGapMin = 0;
+        for (let i = 1; i < analytics.feedingSessions.length; i++) {
+          const gapMin = Math.round((analytics.feedingSessions[i].startMs - analytics.feedingSessions[i - 1].startMs) / 60000);
+          const diff = gapMin - analytics.avgFeedingIntervalMin;
+          if (Math.abs(diff) > Math.abs(maxGapShift)) {
+            maxGapShift = diff;
+            shiftSess = analytics.feedingSessions[i];
+            shiftGapMin = gapMin;
+          }
+        }
+        if (shiftSess && Math.abs(maxGapShift) >= 60) {
+          alerts.push({
+            level: "warn",
+            msg: `${formatJstTime(shiftSess.startMs)}の授乳間隔が${formatDurationMinutes(shiftGapMin)}（平均より${formatDurationMinutes(Math.abs(maxGapShift))}${maxGapShift > 0 ? "長め" : "短め"}）`,
+            tag: "間隔変化"
+          });
+        }
+      }
+
+      const overdueTodos = state.checklist
+        .map(item => ({ item, status: getTodoItemStatus(item, analytics, now) }))
+        .filter(x => x.status.isOverdue);
+      if (overdueTodos.length > 0) {
+        const names = overdueTodos.map(x => x.item.text).join("・");
+        alerts.push({
+          level: "warn",
+          msg: `${names} が24時間以内未実施`,
+          tag: "ToDo"
+        });
+      }
+
+      let tickerText = "";
+      if (alerts.length === 0) {
+        bar.style.borderColor = "var(--border-hairline)";
+        bar.style.backgroundColor = "var(--bg-card)";
+        icon.setAttribute("class", "icon-flat text-blue-accent shrink-0");
+        label.textContent = "変化なし";
+        label.className = "text-[11px] font-bold px-2 py-0.5 rounded badge-blue shrink-0";
+        tickerText = avgFormulaMl > 0
+          ? `直近24時間の授乳量・間隔・排泄ペースに大きな変化はありません（ミルク平均 ${avgFormulaMl}ml）`
+          : "直近24時間の記録に大きな変化はありません";
+        metaEl.textContent = "0件";
+      } else {
+        const hasCritical = alerts.some(a => a.level === "alert");
+        bar.style.borderColor = hasCritical ? "var(--accent-alert)" : "var(--accent-amber)";
+        bar.style.backgroundColor = hasCritical ? "var(--bg-alert-card)" : "var(--bg-card)";
+        icon.setAttribute("class", `icon-flat shrink-0 ${hasCritical ? "text-alert-accent" : "text-amber-accent"}`);
+        label.textContent = hasCritical ? "変化検知" : "リズム変化";
+        label.className = `text-[11px] font-bold px-2 py-0.5 rounded shrink-0 ${hasCritical ? "bg-alert-accent" : "badge-amber"}`;
+        tickerText = alerts.map(a => `【${a.tag}】${a.msg}`).join("　／　");
+        metaEl.textContent = `${alerts.length}件`;
+      }
+
+      if (state.lastTickerText !== tickerText) {
+        state.lastTickerText = tickerText;
+        const durationSec = Math.max(20, Math.min(53, Math.round(tickerText.length * 0.30)));
+        trackEl.style.animationDuration = `${durationSec}s`;
+        trackEl.innerHTML = `<span class="ticker-item">${escapeHtml(tickerText)}</span>`;
+      }
+    }
+
+    function buildSummaryCopyText(analytics, feedData, now) {
+      const t = analytics.totals;
+      const poopParts = Object.entries(t.poopAmounts).map(([k, v]) => `${k}${v}`).join("・");
+      const lastFeedStr = analytics.lastFeeding
+        ? `${formatJstShort(analytics.lastFeeding.datetime)} ${getRecordMeta(analytics.lastFeeding).label}${describeRecordDetail(analytics.lastFeeding) ? " " + describeRecordDetail(analytics.lastFeeding) : ""}`
+        : "記録なし";
+      const lastPeeStr = analytics.lastPee ? formatJstShort(analytics.lastPee.datetime) : "記録なし";
+      const lastPoopStr = analytics.lastPoop
+        ? `${formatJstShort(analytics.lastPoop.datetime)}（${describeRecordDetail(analytics.lastPoop) || "記録あり"}）`
+        : "記録なし";
+      const memoLines = analytics.memoRecords.length > 0
+        ? analytics.memoRecords.map(m => `・${formatJstShort(m.datetime)} ${getRecordMeta(m).label}: ${m.memo}`).join("\n")
+        : "・なし";
+
+      return [
+        `【ぴよログ24時間要約】${formatJstShort(now)}時点`,
+        `対象期間: ${formatJstShort(feedData.range.from)} 〜 ${formatJstShort(feedData.range.to)}`,
+        `・最終授乳: ${lastFeedStr}`,
+        `・授乳計: ${t.sessionCount}回（平均間隔 ${formatDurationMinutes(analytics.avgFeedingIntervalMin)}）`,
+        `  ミルク ${t.formulaCount}回 / ${t.formulaMl}ml｜母乳 ${t.breastCount}回 / ${t.breastMl}ml・計${t.breastMin}分｜搾母乳 ${t.expressedCount}回 / ${t.expressedMl}ml`,
+        `・おしっこ: ${t.peeCount}回（最終 ${lastPeeStr}）`,
+        `・うんち: ${t.poopCount}回${poopParts ? "（" + poopParts + "）" : ""}（最終 ${lastPoopStr}）`,
+        ...(analytics.lastTemp ? [`・体温: ${analytics.lastTemp.value.value.toFixed(1)}℃ (${formatJstShort(analytics.lastTemp.datetime)})`] : []),
+        ...(analytics.lastWeight ? [`・体重: ${analytics.lastWeight.value.value}kg (${formatJstShort(analytics.lastWeight.datetime)})`] : []),
+        ...(analytics.lastBath ? [`・お風呂: 済 (${formatJstShort(analytics.lastBath.datetime)})`] : []),
+        ...(analytics.lastMed ? [`・くすり: ${formatJstShort(analytics.lastMed.datetime)}`] : []),
+        `・メモ:`,
+        memoLines
+      ].join("\n");
+    }
+
+    async function copySummaryToClipboard() {
+      const now = new Date();
+      const analytics = computeAnalytics(state.feedData);
+      const text = buildSummaryCopyText(analytics, state.feedData, now);
+      if (!text) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast("要約テキストをコピーしました", "success");
+          return;
+        }
+      } catch (e) {
+        // Fallback below
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("要約テキストをコピーしました", "success");
+      } catch (err) {
+        showToast("コピーに失敗しました。", "error");
+      }
+    }
+
+    function renderFeedingCard(analytics, now) {
+      const card = document.getElementById("feedingCard");
+      const isManual = state.settings.intervalMode === "manual";
+      const targetMin = isManual ? Math.max(30, Number(state.settings.manualFeedingMin) || 180) : analytics.avgFeedingIntervalMin;
+      document.getElementById("feedingSourceTag").textContent = isManual ? `手動 ${formatDurationMinutes(targetMin)}` : "自動目安";
+
+      const sideBadge = document.getElementById("nextBreastSideBadge");
+      if (analytics.lastBreastWithSide) {
+        sideBadge.textContent = analytics.lastBreastWithSide.last === "left" ? "次は右" : "次は左";
+        sideBadge.classList.remove("hidden");
+      } else {
+        sideBadge.classList.add("hidden");
+      }
+
+      if (!analytics.lastFeeding) {
+        document.getElementById("feedingElapsed").textContent = "記録なし";
+        document.getElementById("feedingProgressBar").style.width = "0%";
+        document.getElementById("feedingLastDetail").textContent = "直近24時間の記録なし";
+        document.getElementById("feedingNextTime").textContent = "--:--";
+        document.getElementById("feedingBadge").textContent = "-";
+        card.className = "flat-card card-feeding-ok p-4 flex flex-col justify-between";
+        return;
+      }
+
+      const lastMs = safeTimestamp(analytics.lastFeeding.datetime);
+      const elapsedMin = Math.max(0, Math.round((now.getTime() - lastMs) / 60000));
+      const nextMs = lastMs + targetMin * 60000;
+      const diffMin = Math.round((nextMs - now.getTime()) / 60000);
+      const pct = Math.round((elapsedMin / Math.max(1, targetMin)) * 100);
+      const isOverdue = diffMin < 0;
+      const isSoon = !isOverdue && pct >= 80;
+
+      card.className = `flat-card ${isOverdue ? "card-feeding-alert" : (isSoon ? "card-feeding-soon" : "card-feeding-ok")} p-4 flex flex-col justify-between`;
+      document.getElementById("feedingElapsed").textContent = formatDurationMinutes(elapsedMin);
+
+      const bar = document.getElementById("feedingProgressBar");
+      bar.style.width = `${Math.min(100, pct)}%`;
+      bar.className = `h-full transition-all duration-300 ${isOverdue ? "bg-alert-accent" : "bg-amber-accent"}`;
+
+      const meta = getRecordMeta(analytics.lastFeeding);
+      const detail = describeRecordDetail(analytics.lastFeeding);
+      const memoHtml = analytics.lastFeeding.memo
+        ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded badge-memo text-[10px] font-semibold">${escapeHtml(analytics.lastFeeding.memo)}</span>`
+        : "";
+      document.getElementById("feedingLastDetail").innerHTML = `
+        <span class="tabular-nums text-secondary-v">${formatJstCompact(analytics.lastFeeding.datetime)}</span>
+        <span class="text-primary-v inline-flex items-center gap-1">${meta.svg} ${meta.label} ${escapeHtml(detail)}</span>
+        ${memoHtml}
+      `;
+
+      document.getElementById("feedingNextTime").textContent = `${formatJstTime(new Date(nextMs))}頃`;
+      const badgeEl = document.getElementById("feedingBadge");
+      if (isOverdue) {
+        badgeEl.textContent = `${formatDurationMinutes(Math.abs(diffMin))}経過`;
+        badgeEl.className = "text-[11px] font-bold px-2 py-0.5 rounded bg-alert-accent tabular-nums";
+      } else {
+        badgeEl.textContent = `あと${formatDurationMinutes(diffMin)}`;
+        badgeEl.className = "text-[11px] font-bold px-2 py-0.5 rounded badge-amber tabular-nums";
+      }
+    }
+
+    function renderDiaperCard(analytics, now) {
+      const card = document.getElementById("diaperCard");
+      const isManual = state.settings.intervalMode === "manual";
+      const targetMin = isManual ? Math.max(30, Number(state.settings.manualDiaperMin) || 180) : analytics.avgDiaperIntervalMin;
+      document.getElementById("diaperSourceTag").textContent = isManual ? `手動 ${formatDurationMinutes(targetMin)}` : "自動目安";
+
+      if (!analytics.lastDiaper) {
+        document.getElementById("diaperElapsed").textContent = "記録なし";
+        document.getElementById("diaperProgressBar").style.width = "0%";
+        document.getElementById("diaperLastDetail").textContent = "直近24時間の記録なし";
+        document.getElementById("diaperNextTime").textContent = "--:--";
+        document.getElementById("diaperBadge").textContent = "-";
+        card.className = "flat-card card-diaper-ok p-4 flex flex-col justify-between";
+        return;
+      }
+
+      const lastMs = safeTimestamp(analytics.lastDiaper.datetime);
+      const elapsedMin = Math.max(0, Math.round((now.getTime() - lastMs) / 60000));
+      const nextMs = lastMs + targetMin * 60000;
+      const diffMin = Math.round((nextMs - now.getTime()) / 60000);
+      const pct = Math.round((elapsedMin / Math.max(1, targetMin)) * 100);
+      const isOverdue = diffMin < 0;
+      const isSoon = !isOverdue && pct >= 80;
+
+      card.className = `flat-card ${isOverdue ? "card-diaper-alert" : (isSoon ? "card-diaper-soon" : "card-diaper-ok")} p-4 flex flex-col justify-between`;
+      document.getElementById("diaperElapsed").textContent = formatDurationMinutes(elapsedMin);
+
+      const bar = document.getElementById("diaperProgressBar");
+      bar.style.width = `${Math.min(100, pct)}%`;
+      bar.className = `h-full transition-all duration-300 ${isOverdue ? "bg-alert-accent" : "bg-blue-accent"}`;
+
+      const meta = getRecordMeta(analytics.lastDiaper);
+      const detail = describeRecordDetail(analytics.lastDiaper);
+      document.getElementById("diaperLastDetail").innerHTML = `
+        <span class="tabular-nums text-secondary-v">${formatJstCompact(analytics.lastDiaper.datetime)}</span>
+        <span class="text-primary-v inline-flex items-center gap-1">${meta.svg} ${meta.label}${detail ? "（" + escapeHtml(detail) + "）" : ""}</span>
+      `;
+
+      document.getElementById("diaperNextTime").textContent = `${formatJstTime(new Date(nextMs))}頃`;
+      const badgeEl = document.getElementById("diaperBadge");
+      if (isOverdue) {
+        badgeEl.textContent = `${formatDurationMinutes(Math.abs(diffMin))}経過`;
+        badgeEl.className = "text-[11px] font-bold px-2 py-0.5 rounded bg-alert-accent tabular-nums";
+      } else {
+        badgeEl.textContent = `あと${formatDurationMinutes(diffMin)}`;
+        badgeEl.className = "text-[11px] font-bold px-2 py-0.5 rounded badge-blue tabular-nums";
+      }
+    }
+
+    function renderSleepCard(analytics, now) {
+      const statusTag = document.getElementById("sleepStatusTag");
+      const subLabel = document.getElementById("sleepSubLabel");
+      const elapsedEl = document.getElementById("sleepElapsed");
+      const detailEl = document.getElementById("sleepLastDetail");
+
+      if (!analytics.lastSleep) {
+        statusTag.textContent = "記録待機";
+        subLabel.textContent = "現在のステータス";
+        elapsedEl.textContent = "記録なし";
+        detailEl.textContent = "直近24時間の記録なし";
+        return;
+      }
+
+      const isSleeping = analytics.lastSleep.type === "Sleep";
+      const lastMs = safeTimestamp(analytics.lastSleep.datetime);
+      const elapsedMin = Math.max(0, Math.round((now.getTime() - lastMs) / 60000));
+
+      statusTag.textContent = isSleeping ? "寝ています" : "起きています";
+      subLabel.textContent = isSleeping ? "寝てから" : "起きてから";
+      elapsedEl.textContent = formatDurationMinutes(elapsedMin);
+      detailEl.textContent = `${formatJstCompact(analytics.lastSleep.datetime)} に${isSleeping ? "入眠" : "起床"}`;
+    }
+
+    function renderHealthDailyStatus(analytics, now) {
+      const tempCell = document.getElementById("tempMiniCell");
+      const tempEl = document.getElementById("statTempVal");
+      if (analytics.lastTemp) {
+        const val = analytics.lastTemp.value.value;
+        const isFever = val >= 37.5;
+        tempEl.textContent = `${val.toFixed(1)}℃`;
+        tempEl.className = `text-xs font-bold tabular-nums truncate ${isFever ? "text-alert-accent" : "text-primary-v"}`;
+        tempCell.style.borderColor = isFever ? "var(--accent-alert)" : "var(--border-hairline)";
+      } else {
+        tempEl.textContent = "--℃";
+        tempEl.className = "text-xs font-bold text-muted-v tabular-nums truncate";
+        tempCell.style.borderColor = "var(--border-hairline)";
+      }
+
+      const weightEl = document.getElementById("statWeightVal");
+      if (analytics.lastWeight) {
+        weightEl.textContent = `${analytics.lastWeight.value.value}kg`;
+        weightEl.className = "text-xs font-bold text-primary-v tabular-nums truncate";
+      } else {
+        weightEl.textContent = "--kg";
+        weightEl.className = "text-xs font-bold text-muted-v tabular-nums truncate";
+      }
+
+      const bathEl = document.getElementById("statBathVal");
+      if (analytics.lastBath) {
+        const nowParts = toJstParts(now);
+        const bathParts = toJstParts(analytics.lastBath.datetime);
+        const isToday = nowParts.year === bathParts.year && nowParts.month === bathParts.month && nowParts.day === bathParts.day;
+        bathEl.textContent = isToday ? `済 ${formatJstTime(analytics.lastBath.datetime)}` : `前日 ${formatJstTime(analytics.lastBath.datetime)}`;
+        bathEl.className = `text-xs font-bold tabular-nums truncate ${isToday ? "text-primary-v" : "text-secondary-v"}`;
+      } else {
+        bathEl.textContent = "未";
+        bathEl.className = "text-xs font-bold text-muted-v tabular-nums truncate";
+      }
+
+      const medEl = document.getElementById("statMedVal");
+      if (analytics.lastMed) {
+        const medMin = Math.max(0, Math.round((now.getTime() - safeTimestamp(analytics.lastMed.datetime)) / 60000));
+        medEl.textContent = `${formatDurationMinutes(medMin)}前`;
+        medEl.className = "text-xs font-bold text-primary-v tabular-nums truncate";
+      } else {
+        medEl.textContent = "なし";
+        medEl.className = "text-xs font-bold text-muted-v tabular-nums truncate";
+      }
+    }
+
+    function renderSummaryCard(analytics, now) {
+      const t = analytics.totals;
+      document.getElementById("sumFormulaMl").textContent = `${t.formulaMl} ml`;
+      document.getElementById("sumFormulaCount").textContent = `${t.formulaCount}回`;
+      document.getElementById("sumBreastCount").textContent = `${t.breastCount}回`;
+      document.getElementById("sumBreastDetail").textContent = `${t.breastMl}ml・${t.breastMin}分`;
+      document.getElementById("sumExpressedCount").textContent = `${t.expressedCount}回`;
+      document.getElementById("sumExpressedMl").textContent = `${t.expressedMl} ml`;
+
+      const peeBadge = document.getElementById("peePaceBadge");
+      const peeCountEl = document.getElementById("sumPeeCount");
+      peeCountEl.textContent = `${t.peeCount}回`;
+
+      if (!analytics.lastPee) {
+        peeBadge.textContent = "記録なし";
+        peeBadge.classList.remove("hidden");
+        peeCountEl.className = "text-base font-extrabold text-alert-accent tabular-nums text-right";
+      } else {
+        const peeElapsedMin = Math.max(0, Math.round((now.getTime() - safeTimestamp(analytics.lastPee.datetime)) / 60000));
+        const isLow = t.peeCount < 6;
+        const isLong = peeElapsedMin >= 360;
+        peeCountEl.className = `text-base font-extrabold tabular-nums text-right ${isLow ? "text-alert-accent" : "text-blue-accent"}`;
+        if (isLow) {
+          peeBadge.textContent = "少なめ";
+          peeBadge.classList.remove("hidden");
+        } else if (isLong) {
+          peeBadge.textContent = "間隔空き";
+          peeBadge.classList.remove("hidden");
+        } else {
+          peeBadge.classList.add("hidden");
+        }
+      }
+
+      const poopBadge = document.getElementById("poopStatusBadge");
+      const poopElapsedEl = document.getElementById("poopElapsed");
+      document.getElementById("sumPoopCount").textContent = `${t.poopCount}回`;
+
+      if (!analytics.lastPoop) {
+        poopElapsedEl.textContent = "記録なし";
+        poopBadge.textContent = "24hなし";
+        poopBadge.classList.remove("hidden");
+      } else {
+        const poopElapsedMin = Math.max(0, Math.round((now.getTime() - safeTimestamp(analytics.lastPoop.datetime)) / 60000));
+        const isLongPoop = poopElapsedMin >= 24 * 60;
+        poopElapsedEl.textContent = `${formatDurationMinutes(poopElapsedMin)}前`;
+        if (isLongPoop) {
+          poopBadge.textContent = "24h+";
+          poopBadge.classList.remove("hidden");
+        } else {
+          poopBadge.classList.add("hidden");
+        }
+      }
+    }
+
+    function renderTimeline(feedData, records) {
+      const toMs = safeTimestamp(feedData.range && feedData.range.to) || safeTimestamp(feedData.generated_at) || Date.now();
+      const fromMs = safeTimestamp(feedData.range && feedData.range.from) || (toMs - 24 * 3600000);
+      const spanMs = Math.max(1, toMs - fromMs);
+
+      document.getElementById("timelineRangeLabel").textContent =
+        `${formatJstCompact(fromMs)} 〜 ${formatJstCompact(toMs)}`;
+
+      const laneMap = {
+        Formula: document.getElementById("laneFormula"),
+        BreastFeeding: document.getElementById("laneBreastFeeding"),
+        ExpressedBreastMilk: document.getElementById("laneExpressedBreastMilk"),
+        Pee: document.getElementById("lanePee"),
+        Poop: document.getElementById("lanePoop")
+      };
+
+      const axis = document.getElementById("timelineAxis");
+      axis.innerHTML = "";
+
+      const firstHour = Math.floor(fromMs / 3600000) * 3600000;
+      const firstTick = Math.ceil(fromMs / (3 * 3600000)) * (3 * 3600000);
+
+      for (let tick = firstTick; tick <= toMs; tick += 3 * 3600000) {
+        const pct = ((tick - fromMs) / spanMs) * 100;
+        const lbl = document.createElement("span");
+        lbl.className = "absolute -translate-x-1/2";
+        lbl.style.left = `${pct}%`;
+        lbl.textContent = String(toJstParts(tick).hours);
+        axis.appendChild(lbl);
+      }
+
+      Object.values(laneMap).forEach((laneEl) => {
+        if (!laneEl) return;
+        laneEl.innerHTML = "";
+
+        for (let h = firstHour; h < toMs; h += 3600000) {
+          if (!isDaytimeJst(h)) {
+            const left = Math.max(0, ((h - fromMs) / spanMs) * 100);
+            const right = Math.min(100, ((h + 3600000 - fromMs) / spanMs) * 100);
+            const shade = document.createElement("div");
+            shade.className = "absolute top-0 bottom-0 pointer-events-none";
+            shade.style.backgroundColor = "var(--bg-night-band)";
+            shade.style.left = `${left}%`;
+            shade.style.width = `${Math.max(0, right - left)}%`;
+            laneEl.appendChild(shade);
+          }
+        }
+
+        for (let tick = firstTick; tick <= toMs; tick += 3 * 3600000) {
+          const pct = ((tick - fromMs) / spanMs) * 100;
+          const line = document.createElement("div");
+          line.className = "absolute top-0 bottom-0 w-px pointer-events-none";
+          line.style.backgroundColor = "var(--border-row)";
+          line.style.left = `${pct}%`;
+          laneEl.appendChild(line);
+        }
+      });
+
+      const visibleRecords = records.filter(rec => Object.prototype.hasOwnProperty.call(laneMap, rec.type));
+
+      visibleRecords.forEach((rec) => {
+        const laneEl = laneMap[rec.type];
+        if (!laneEl) return;
+        const ts = safeTimestamp(rec.datetime);
+        const pct = Math.min(98, Math.max(2, ((ts - fromMs) / spanMs) * 100));
+        const meta = getRecordMeta(rec);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `timeline-dot absolute -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full cursor-pointer ${state.selectedEventId === rec.event_id ? "active" : ""}`;
+        btn.setAttribute("style", `${meta.dotStyle} left: ${pct}%; top: 50%;`);
+        btn.title = `${formatJstShort(rec.datetime)} ${meta.label} ${describeRecordDetail(rec)}`;
+        btn.setAttribute("aria-label", btn.title);
+
+        const inspect = () => {
+          state.selectedEventId = rec.event_id;
+          updateTimelineInspector(rec);
+          document.querySelectorAll("#fusedFilterCards .timeline-dot").forEach(el => el.classList.remove("active"));
+          btn.classList.add("active");
+        };
+        btn.addEventListener("mouseenter", inspect);
+        btn.addEventListener("click", inspect);
+        laneEl.appendChild(btn);
+      });
+
+      const currentSelected = visibleRecords.find(r => r.event_id === state.selectedEventId);
+      if (currentSelected) {
+        updateTimelineInspector(currentSelected);
+      } else if (visibleRecords.length > 0) {
+        const highlight = [...visibleRecords].reverse().find(r => r.memo) || visibleRecords[visibleRecords.length - 1];
+        updateTimelineInspector(highlight);
+      } else {
+        document.getElementById("timelineInspector").innerHTML =
+          `<span class="text-muted-v">直近24時間の記録はありません</span>`;
+      }
+    }
+
+    function updateTimelineInspector(rec) {
+      const box = document.getElementById("timelineInspector");
+      const meta = getRecordMeta(rec);
+      const detail = describeRecordDetail(rec);
+      const memoText = rec.memo ? ` ｜ メモ: ${escapeHtml(rec.memo)}` : "";
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded text-xs font-bold inline-flex items-center gap-1 ${meta.badgeClass}">${meta.svg} ${meta.label}</span>
+          <strong class="tabular-nums text-primary-v">${formatJstShort(rec.datetime)}</strong>
+          <span class="text-body-v">${detail ? escapeHtml(detail) : "記録のみ"}${memoText}</span>
+        </div>
+      `;
+    }
+
+    function getTodoItemStatus(item, analytics, nowRef) {
+      const now = nowRef || new Date();
+      const customLatest = (analytics && analytics.customLatest) ? analytics.customLatest : {};
+      const cType = item.customType || CUSTOM_TODO_MAP[item.id];
+      const feedMs = (cType && customLatest[cType]) ? safeTimestamp(customLatest[cType].datetime) : null;
+      const manualMs = item.lastManualAt ? safeTimestamp(item.lastManualAt) : null;
+      const latestMs = (feedMs !== null && manualMs !== null)
+        ? Math.max(feedMs, manualMs)
+        : (feedMs !== null ? feedMs : manualMs);
+      const elapsedMin = latestMs !== null ? Math.max(0, Math.round((now.getTime() - latestMs) / 60000)) : null;
+      const targetHours = item.targetHours || DEFAULT_TODO_TARGET_HOURS[item.id] || null;
+      const targetMin = targetHours ? targetHours * 60 : null;
+      const isOverdue = targetMin !== null && (elapsedMin === null || elapsedMin >= targetMin);
+      const remainingMin = (targetMin !== null && elapsedMin !== null) ? Math.max(0, targetMin - elapsedMin) : null;
+      return { latestMs, elapsedMin, targetHours, isOverdue, remainingMin };
+    }
+
+    function renderChecklist(analytics, nowRef) {
+      const now = nowRef || new Date();
+      const list = document.getElementById("checklistItems");
+      const statusBadge = document.getElementById("todoStatusBadge");
+
+      if (state.checklist.length === 0) {
+        if (statusBadge) {
+          statusBadge.textContent = "最新実施";
+          statusBadge.className = "text-[10px] text-muted-v tabular-nums";
+        }
+        list.innerHTML = `<li class="text-xs text-muted-v py-2">項目がありません。</li>`;
+        return;
+      }
+
+      const statuses = state.checklist.map(item => ({
+        item,
+        status: getTodoItemStatus(item, analytics, now)
+      }));
+
+      if (statusBadge) {
+        const targetItems = statuses.filter(x => x.status.targetHours);
+        const overdueCount = targetItems.filter(x => x.status.isOverdue).length;
+        if (targetItems.length === 0) {
+          statusBadge.textContent = "最新実施";
+          statusBadge.className = "text-[10px] text-muted-v tabular-nums";
+        } else if (overdueCount > 0) {
+          statusBadge.textContent = `24h未実施 ${overdueCount}件`;
+          statusBadge.className = "text-[10px] text-alert-accent font-medium tabular-nums";
+        } else {
+          statusBadge.textContent = "24h目標 済";
+          statusBadge.className = "text-[10px] text-secondary-v tabular-nums";
+        }
+      }
+
+      list.innerHTML = statuses.map(({ item, status }) => {
+        const { latestMs, elapsedMin, targetHours, isOverdue, remainingMin } = status;
+
+        let timeText = "未記録";
+        let timeTitle = "";
+        let timeClass = "text-muted-v";
+
+        if (isOverdue) {
+          timeClass = "text-alert-accent font-medium";
+          if (latestMs === null) {
+            timeText = `${targetHours}時間以内未実施`;
+          } else {
+            timeText = `${formatDurationMinutes(elapsedMin)}前 · ${targetHours}h超過`;
+            timeTitle = ` title="${formatJstShort(latestMs)}"`;
+          }
+        } else if (latestMs !== null) {
+          timeClass = (remainingMin !== null && remainingMin <= 120) ? "text-amber-accent" : "text-secondary-v";
+          timeText = `${formatDurationMinutes(elapsedMin)}前 (${formatJstTime(latestMs)})`;
+          if (remainingMin !== null) {
+            timeText += ` · 残${formatDurationMinutes(remainingMin)}`;
+          }
+          timeTitle = ` title="${formatJstShort(latestMs)}"`;
+        }
+
+        const rowStyle = isOverdue ? ` style="border-color: var(--accent-alert);"` : "";
+
+        return `
+          <li class="flex items-center justify-between gap-2 px-2.5 py-1 flat-sub"${rowStyle}>
+            <div class="min-w-0 flex-1">
+              <div class="truncate text-primary-v font-medium leading-tight">${escapeHtml(item.text)}</div>
+              <div class="truncate text-[11px] tabular-nums leading-tight mt-0.5 ${timeClass}"${timeTitle}>${timeText}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-stamp-id="${escapeHtml(item.id)}" class="px-2 py-0.5 rounded text-[10px] font-medium flat-btn-sub transition" title="今実施したことを記録">記録</button>
+              <button type="button" data-delete-id="${escapeHtml(item.id)}" class="text-muted-v hover:text-alert-accent text-[11px] px-1 rounded transition" aria-label="削除">✕</button>
+            </div>
+          </li>
+        `;
+      }).join("");
+
+      list.querySelectorAll("button[data-stamp-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-stamp-id");
+          const found = state.checklist.find(i => i.id === id);
+          if (found) {
+            found.lastManualAt = new Date().toISOString();
+            saveChecklistToStorage();
+            const currentAnalytics = computeAnalytics(state.feedData);
+            const currentNow = new Date();
+            renderChecklist(currentAnalytics, currentNow);
+            renderAnomalyBar(currentAnalytics, currentNow);
+            showToast(`「${found.text}」を記録しました`, "info");
+          }
+        });
+      });
+
+      list.querySelectorAll("button[data-delete-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-delete-id");
+          state.checklist = state.checklist.filter(i => i.id !== id);
+          saveChecklistToStorage();
+          const currentAnalytics = computeAnalytics(state.feedData);
+          const currentNow = new Date();
+          renderChecklist(currentAnalytics, currentNow);
+          renderAnomalyBar(currentAnalytics, currentNow);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 10-Second Auto Polling & Manual Live Fetch
+    // =========================================================================
+    function validateAndApplyFeed(parsed) {
+      if (!parsed || !Array.isArray(parsed.records)) {
+        throw new Error("records配列が見つかりません");
+      }
+      if (!parsed.generated_at || safeTimestamp(parsed.generated_at) === null) {
+        parsed.generated_at = new Date().toISOString();
+      }
+      if (!parsed.range || safeTimestamp(parsed.range.from) === null || safeTimestamp(parsed.range.to) === null) {
+        const toDate = new Date(safeTimestamp(parsed.generated_at));
+        const fromDate = new Date(toDate.getTime() - 24 * 60 * 60 * 1000);
+        parsed.range = { from: fromDate.toISOString(), to: toDate.toISOString() };
+      }
+
+      const prevCount = (state.feedData.records || []).length;
+      const prevLastId = prevCount > 0 ? state.feedData.records[prevCount - 1].event_id : null;
+      const nextCount = parsed.records.length;
+      const nextLastId = nextCount > 0 ? parsed.records[nextCount - 1].event_id : null;
+      const hasChanged = state.isSampleData || prevCount !== nextCount || prevLastId !== nextLastId || state.feedData.generated_at !== parsed.generated_at;
+
+      state.feedData = parsed;
+      state.isSampleData = false;
+      if (hasChanged) state.selectedEventId = null;
+      renderAll();
+      return hasChanged;
+    }
+
+    async function fetchLiveFeed(options = { silent: false }) {
+      const silent = Boolean(options && options.silent);
+      if (state.isFetching) return;
+
+      const url = (state.settings.feedUrl || "").trim();
+      if (!url) {
+        updateSyncStatus("未設定", "muted");
+        if (!silent) {
+          showToast("「設定」からぴよログのデータフィードURLを登録してください。", "warning");
+          openSettingsModal();
+        }
+        return;
+      }
+
+      const btn = document.getElementById("refreshBtn");
+      const icon = document.getElementById("refreshIcon");
+      state.isFetching = true;
+      if (!silent) {
+        btn.disabled = true;
+        icon.classList.add("animate-spin");
+      }
+
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const changed = validateAndApplyFeed(json);
+        updateSyncStatus(formatRefreshLabel(state.settings.autoRefreshSec), "normal");
+        if (!silent) {
+          showToast(`最新データを取得しました（${json.records.length}件）`, "success");
+        } else if (changed) {
+          showToast(`新しい記録を反映しました（${json.records.length}件）`, "success");
+        }
+      } catch (err) {
+        if (silent) {
+          updateSyncStatus(formatRefreshLabel(state.settings.autoRefreshSec), "muted");
+        } else {
+          updateSyncStatus("手動", "muted");
+          showToast("直接取得が制限されました。設定画面からJSONを貼り付けて更新できます。", "warning");
+        }
+      } finally {
+        state.isFetching = false;
+        if (!silent) {
+          btn.disabled = false;
+          icon.classList.remove("animate-spin");
+        }
+      }
+    }
+
+    function setupAutoRefresh() {
+      if (state.autoRefreshTimerId) {
+        clearInterval(state.autoRefreshTimerId);
+        state.autoRefreshTimerId = null;
+      }
+      const url = (state.settings.feedUrl || "").trim();
+      const secs = Number(state.settings.autoRefreshSec) || 0;
+      if (!url) {
+        updateSyncStatus("未設定", "muted");
+        return;
+      }
+      if (secs > 0) {
+        updateSyncStatus(formatRefreshLabel(secs), "normal");
+        state.autoRefreshTimerId = setInterval(() => {
+          fetchLiveFeed({ silent: true });
+        }, secs * 1000);
+      } else {
+        updateSyncStatus("手動", "muted");
+      }
+    }
+
+    // =========================================================================
+    // Modal & Event Listeners
+    // =========================================================================
+    function openSettingsModal() {
+      const urlInput = document.getElementById("feedUrlInput");
+      urlInput.value = state.settings.feedUrl;
+      urlInput.classList.add("url-masked");
+      document.getElementById("toggleUrlVisBtn").textContent = "表示";
+      document.getElementById("intervalModeSelect").value = state.settings.intervalMode;
+      document.getElementById("manualFeedingMin").value = state.settings.manualFeedingMin;
+      document.getElementById("manualDiaperMin").value = state.settings.manualDiaperMin;
+      document.getElementById("autoRefreshSelect").value = String(state.settings.autoRefreshSec);
+      updateManualFieldVisibility();
+      const modal = document.getElementById("settingsModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById("settingsModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function updateManualFieldVisibility() {
+      const mode = document.getElementById("intervalModeSelect").value;
+      const box = document.getElementById("manualIntervalFields");
+      box.style.opacity = mode === "manual" ? "1" : "0.4";
+      box.querySelectorAll("input").forEach(inp => {
+        inp.disabled = mode !== "manual";
+      });
+    }
+
+    function bindEvents() {
+      document.getElementById("refreshBtn").addEventListener("click", () => fetchLiveFeed({ silent: false }));
+      document.getElementById("settingsBtn").addEventListener("click", openSettingsModal);
+      document.getElementById("closeSettingsBtn").addEventListener("click", closeSettingsModal);
+      document.getElementById("cancelSettingsBtn").addEventListener("click", closeSettingsModal);
+
+      document.getElementById("settingsModal").addEventListener("click", (e) => {
+        if (e.target.id === "settingsModal") closeSettingsModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeSettingsModal();
+      });
+
+      document.getElementById("toggleUrlVisBtn").addEventListener("click", () => {
+        const inp = document.getElementById("feedUrlInput");
+        const btn = document.getElementById("toggleUrlVisBtn");
+        const isMasked = inp.classList.contains("url-masked");
+        inp.classList.toggle("url-masked", !isMasked);
+        btn.textContent = isMasked ? "隠す" : "表示";
+      });
+
+      document.getElementById("pasteUrlBtn").addEventListener("click", async () => {
+        const inp = document.getElementById("feedUrlInput");
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const clipText = (await navigator.clipboard.readText()).trim();
+            if (clipText) {
+              inp.value = clipText;
+              inp.focus();
+              showToast("URLを貼り付けました", "success");
+              return;
+            }
+          }
+          inp.focus();
+          showToast("入力欄を長押しして貼り付けてください", "info");
+        } catch (err) {
+          inp.focus();
+          showToast("入力欄を長押しして貼り付けてください", "info");
+        }
+      });
+
+      document.getElementById("intervalModeSelect").addEventListener("change", updateManualFieldVisibility);
+
+      document.getElementById("viewModeBtn").addEventListener("click", () => {
+        state.viewMode = state.viewMode === "pc" ? "mobile" : "pc";
+        applyViewModeUi();
+        saveSettingsToStorage();
+        showToast(state.viewMode === "pc" ? "PC表示（1画面一覧）に切り替えました" : "スマホ表示（縦スクロール）に切り替えました", "info");
+      });
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        applyThemeUi();
+        saveSettingsToStorage();
+        showToast(state.theme === "light" ? "ホワイトモードに切り替えました" : "ダークモードに切り替えました", "info");
+      });
+
+      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+        state.settings.feedUrl = document.getElementById("feedUrlInput").value.trim();
+        state.settings.intervalMode = document.getElementById("intervalModeSelect").value;
+        state.settings.manualFeedingMin = Math.max(30, Number(document.getElementById("manualFeedingMin").value) || 180);
+        state.settings.manualDiaperMin = Math.max(30, Number(document.getElementById("manualDiaperMin").value) || 180);
+        state.settings.autoRefreshSec = Number(document.getElementById("autoRefreshSelect").value) || 0;
+        saveSettingsToStorage();
+        setupAutoRefresh();
+        renderTimeSensitiveViews();
+        closeSettingsModal();
+        showToast("設定を保存しました", "success");
+        if (state.settings.feedUrl) {
+          fetchLiveFeed({ silent: false });
+        }
+      });
+
+      document.getElementById("applyJsonBtn").addEventListener("click", () => {
+        const raw = document.getElementById("jsonPasteInput").value.trim();
+        if (!raw) {
+          showToast("JSONデータを貼り付けてください", "warning");
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          validateAndApplyFeed(parsed);
+          document.getElementById("jsonPasteInput").value = "";
+          closeSettingsModal();
+          showToast(`JSONデータを反映しました（${parsed.records.length}件）`, "success");
+        } catch (err) {
+          showToast(`JSONの読み込みに失敗しました: ${err.message}`, "error");
+        }
+      });
+
+      document.getElementById("jsonFileInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            validateAndApplyFeed(parsed);
+            closeSettingsModal();
+            showToast(`${file.name} を読み込みました（${parsed.records.length}件）`, "success");
+          } catch (err) {
+            showToast(`ファイル形式エラー: ${err.message}`, "error");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("checklistForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("checklistInput");
+        const text = input.value.trim();
+        if (!text) return;
+        state.checklist.push({ id: `chk-${Date.now()}`, text, lastManualAt: null, customType: null });
+        input.value = "";
+        saveChecklistToStorage();
+        renderChecklist(computeAnalytics(state.feedData), new Date());
+      });
+
+      document.getElementById("copySummaryBtn").addEventListener("click", copySummaryToClipboard);
+    }
+
+    // =========================================================================
+    // Initialize
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadStoredState();
+      applyThemeUi();
+      applyViewModeUi();
+      bindEvents();
+      setupAutoRefresh();
+      renderAll();
+
+      if (state.settings.feedUrl && state.settings.autoRefreshSec > 0) {
+        fetchLiveFeed({ silent: true });
+      }
+
+      // Lightweight 1s timer: clock display only (prevents hover/focus flicker)
+      if (state.clockTimerId) clearInterval(state.clockTimerId);
+      state.clockTimerId = setInterval(() => {
+        document.getElementById("clockDisplay").textContent = formatJstClock(new Date());
+      }, 1000);
+
+      // 30s timer: recalculate elapsed minutes & alert badges without rebuilding timeline/ToDo DOM
+      if (state.minuteRefreshTimerId) clearInterval(state.minuteRefreshTimerId);
+      state.minuteRefreshTimerId = setInterval(() => {
+        renderTimeSensitiveViews();
+      }, 30000);
+    });
+  </script>
+</body>
+</html>
